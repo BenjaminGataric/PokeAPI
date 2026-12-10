@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import { useState, type SubmitEvent } from "react";
 import { getTypeColor } from "@/data/type-colors";
+import SearchBox from "@/components/SearchBox";
 
 const API = "https://pokeapi.co/api/v2/pokemon?limit=493&offset=0";
 
@@ -26,7 +28,6 @@ const SPRITES =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/";
 
 const imageUrl = (index: number) => SPRITES + (index + 1) + ".png";
-
 export default async function Home() {
   const response = await fetch(API);
   if (!response) {
@@ -59,6 +60,10 @@ export default async function Home() {
     <main className="max-w-5xl mx-auto p-6">
       <h2 className="text-2xl font-bold text-slate-900">Kanto - Sinnoh</h2>
       <p>{data.results.length}</p>
+
+      <div>
+        <SearchBox input={input} onInputChange={} />
+      </div>
 
       <div className="grid grid-cols-5 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {pokemonWithTypes.map((pokemon, index) => (
